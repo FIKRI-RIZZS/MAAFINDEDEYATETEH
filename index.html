@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maaf Dede ke Teteh Silva</title>
+<style>
+body{margin:0;font-family:Arial;background:linear-gradient(135deg,#ffb6d9,#ffcce6,#ffe6f2);overflow:hidden;display:flex;justify-content:center;align-items:center;height:100vh}
+.card{background:rgba(255,255,255,.35);backdrop-filter:blur(10px);padding:40px;border-radius:30px;text-align:center;max-width:700px;box-shadow:0 20px 50px rgba(255,105,180,.3);animation:float 4s ease-in-out infinite}
+h1{color:#ff2f92;font-size:2.5em}
+p{color:#7a2454;font-size:1.2em;line-height:1.7;min-height:80px}
+button{padding:15px 30px;border:none;border-radius:50px;background:#ff4da6;color:white;font-size:1.1em;cursor:pointer;transition:.3s}
+button:hover{transform:scale(1.1);background:#ff1f85}
+.heart{position:absolute;color:#ff4da6;animation:fall linear infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@keyframes fall{0%{transform:translateY(-100px)}opacity:1;100%{transform:translateY(100vh)}opacity:0}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>💌 Surat untuk Teteh Silvaa</h1>
+<p id="msg">Klik tombol di bawah untuk membuka pesan dari Dede...</p>
+<button onclick="nextMsg()">Buka Pesan</button>
+</div>
+<script>
+const msgs=[
+'Dede nyesel udah bikin teteh kepikiran...',
+'Dede gak bermaksud nyakitin perasaan teteh...',
+'Teteh Silvaa berharga banget buat Dede...',
+'Kalau bisa, maafin Dede ya 💖'
+];
+let i=0;
+let opened=false;
+function nextMsg(){
+if(!opened){opened=true;i=0;}
+document.getElementById('msg').innerText=msgs[i];
+i=(i+1)%msgs.length;
+burst();
+}
+function createHeart(){const h=document.createElement('div');h.className='heart';h.innerHTML='💗';h.style.left=Math.random()*100+'vw';h.style.fontSize=(20+Math.random()*30)+'px';h.style.animationDuration=(4+Math.random()*5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),9000)}
+function burst(){for(let j=0;j<15;j++)setTimeout(createHeart,j*100)}
+setInterval(createHeart,600)
+</script>
+</body>
+</html>
